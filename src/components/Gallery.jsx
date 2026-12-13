@@ -25,7 +25,7 @@ const Gallery = () => {
     };
 
     return (
-        <section className="section section-transparent">
+        <section className="section section-transparent" aria-label="Memories gallery" onKeyDown={e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.key === "ArrowLeft" ? handlePrev() : handleNext(); } }}>
             <h2 style={{ fontSize: 'clamp(1.8rem, 7vw, 2.8rem)', marginBottom: '10px', color: 'var(--accent-color)', fontFamily: "'Playfair Display', serif", position: 'relative', zIndex: 1, textAlign: 'center' }}>
                 Chaaand aur Suraj ki Kahani
             </h2>
@@ -85,6 +85,8 @@ const Gallery = () => {
                     <img
                         key={currentIndex}
                         className="carousel-image-active"
+                        decoding="async"
+                        loading="lazy"
                         src={`/images/${memories[currentIndex].id}.jpg`}
                         alt={`Memory ${memories[currentIndex].id}`}
                         style={{
@@ -94,7 +96,7 @@ const Gallery = () => {
                             objectPosition: memories[currentIndex].id === 9 ? 'top' : 'center'
                         }}
                         onError={(e) => {
-                            e.target.src = 'https://via.placeholder.com/280x380/1b5b42/d4af37?text=Memory+' + memories[currentIndex].id;
+                            e.currentTarget.style.visibility = 'hidden';
                         }}
                     />
                 </div>
@@ -110,7 +112,7 @@ const Gallery = () => {
 
             <div style={{ display: 'flex', gap: '20px', marginTop: '30px' }}>
                 <button
-                    onClick={handlePrev}
+                    type="button" aria-label="Previous memory" onClick={handlePrev}
                     style={{
                         padding: '10px 20px',
                         backgroundColor: 'transparent',
@@ -126,7 +128,7 @@ const Gallery = () => {
                     Previous
                 </button>
                 <button
-                    onClick={handleNext}
+                    type="button" aria-label="Next memory" onClick={handleNext}
                     style={{
                         padding: '10px 20px',
                         backgroundColor: 'var(--secondary-color)',
@@ -144,7 +146,7 @@ const Gallery = () => {
                 </button>
             </div>
 
-            <p style={{ marginTop: '15px', color: 'var(--accent-color)', fontSize: '0.9rem' }}>
+            <p aria-live="polite" style={{ marginTop: '15px', color: 'var(--accent-color)', fontSize: '0.9rem' }}>
                 {currentIndex + 1} of {memories.length}
             </p>
         </section>
