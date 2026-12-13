@@ -348,3 +348,9 @@ ruby {
   .falling-star { display: none; }
   .carousel { animation-play-state: paused; }
 }
+
+/* Photographic storytelling; content stays visible without motion support. */
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){.story-container .section{animation:memory-unfold linear both;animation-timeline:view();animation-range:entry 0% entry 85%}@keyframes memory-unfold{from{opacity:.6;translate:0 18px}to{opacity:1;translate:0 0}}}
+ @media(hover:hover) and (pointer:fine){.carousel-container:focus-within .carousel,.carousel-container:hover .carousel{animation-play-state:paused}.carousel-item img{transition:scale .55s cubic-bezier(.2,.75,.25,1)}.carousel-item:hover img{scale:1.035}}
+}
