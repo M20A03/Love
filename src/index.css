@@ -336,3 +336,15 @@ ruby {
   z-index: 10;
   /* Above the background stars */
 }
+
+/* Mobile performance and accessibility refinements */
+@media (max-width: 480px) {
+  .hero-content, .story-container, .section { max-width: 100%; overflow-wrap: anywhere; }
+  .proposal-box { backdrop-filter: blur(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-content, .floating-element, .crescent, .falling-star, .floating-islamic, .glow-text, .float-slow { animation: none !important; }
+  .falling-star { display: none; }
+  .carousel { animation-play-state: paused; }
+}
